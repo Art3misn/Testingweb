@@ -5,6 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Malam Puncak & Jalan Sehat</title>
   <style>
+    /* ========== RESET & DASAR ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #fff;
+  overflow-x: hidden; /* biar ga geser horizontal */
+}
+
+/* Container Utama */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Gambar selalu fleksibel */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #6a0dad; /* contoh warna ungu */
+  color: white;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* HP Kecil (≤576px) */
+@media (max-width: 576px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    width: 95%;
+  }
+}
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Laptop Sedang (≤992px) */
+@media (max-width: 992px) {
+  .container {
+    padding: 15px;
+  }
+}
+
+/* Desktop Besar (≥1200px) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+    button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #004e92, #000428);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+
+/* Saat mouse diarahkan */
+button:hover {
+  background: linear-gradient(135deg, #005fc2, #001040);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+
+/* Saat ditekan */
+button:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
     :root{
       --bg: #0b0f1a;
       --bg-soft:#0f1526;
@@ -23,10 +149,13 @@
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
-      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-      color:var(--fg); background: radial-gradient(1200px 800px at 80% -20%, rgba(0, 0, 0, 0), transparent 60%), linear-gradient(180deg, #0b0e18 0%, #0b0e18 30%, #0b0e18 100%);
-      letter-spacing:.2px;
-    }
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--fg);
+  background: radial-gradient(1200px 800px at 80% -20%, rgba(0, 0, 0, 0), transparent 60%), linear-gradient(180deg, #0b0e18 0%, #0b0e18 30%, #0b0e18 100%);
+  letter-spacing:.2px;
+  font-size: 1rem;
+}
     a{color:inherit; text-decoration:none}
     .container{max-width:1100px; margin:0 auto; padding: 24px}
 
@@ -183,80 +312,63 @@
     }
 
     /* Tambahan CSS untuk sponsor marquee */
-    #sponsor-marquee img { border-radius:10px; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.08);}
+    #sponsor-marquee img { border-radius:10px; background:#ffffff00; box-shadow:0 2px 12px rgba(0,0,0,.08);}
     #sponsor-marquee { background:rgba(255,255,255,.04); border-radius:14px; border:1px solid rgba(255,255,255,.08); }
 
     /* Tambahkan di bagian style */
-    .sun {
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-      width: 90px; height: 90px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 60% 40%, var(--accent), var(--primary) 70%, #fff0 100%);
-      box-shadow: 0 0 40px var(--accent), 0 0 80px var(--primary);
-      border: 2px solid rgba(255,255,255,.18);
-      z-index: 2;
-    }
-    .planet {
-      position: absolute;
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 60% 40%, var(--primary), var(--accent) 80%, #fff0 100%);
-      box-shadow: 0 0 16px var(--accent), 0 0 32px var(--primary);
-      border: 2px solid rgba(255,255,255,.12);
-      cursor: pointer;
-      z-index: 3;
-    }
-    .orbit {
-      position: absolute;
-      border: 1.5px dashed rgba(124,58,237,.13);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .center {
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 2;
-    }
+    a.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #004e9200, #00042800);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+a.btn-primary:hover {
+  background: linear-gradient(135deg, #005fc2, #001040);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+a.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
 
-    .planet-badge {
-      position: absolute;
-      min-width: 70px;
-      max-width: 110px;
-      height: 28px;
-      padding: 0 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent) 40%, var(--primary) 100%);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 0 16px var(--accent), 0 0 32px var(--primary);
-      border: 2px solid rgba(255,255,255,.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform .18s;
-      z-index: 3;
-      white-space: nowrap;
-    }
-    .planet-badge:hover {
-      transform: scale(1.08);
-      box-shadow: 0 0 32px var(--accent), 0 0 48px var(--primary);
-    }
-    @media (max-width: 700px) {
-      .planet-badge {
-        min-width: 54px;
-        font-size: 11px;
-        height: 22px;
-        padding: 0 8px;
-      }
-    }
+/* versi ghost */
+a.btn-ghost {
+  display: inline-block;
+  background: linear-gradient(135deg, #004e9200, #00042800);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+a.btn-ghost:hover {
+  background: #004e92;
+  color: #fff;
+  transform: translateY(-2px);
+}
+a.btn-ghost:active {
+  transform: scale(0.96);
+}
+/* --- kode CSS tombol agar bisa diklik di HP --- */
+.btn-primary, .btn-ghost {
+  position: relative;
+  z-index: 10;   /* biar gak ketiban elemen lain */
+  padding: 12px 24px;  /* area klik lebih besar */
+  display: inline-block;
+}
 
-    /* Footer styles */
+
+
     .footer-wrap {
       display: flex;
       flex-direction: column;
@@ -411,21 +523,21 @@
 
     /* Sponsor marquee responsif */
     #sponsor-marquee {
-      height: 44px;
-    }
-    #sponsor-marquee img {
-      height: 36px;
-    }
-    @media (max-width: 500px) {
-      #sponsor-marquee {
-        height: 32px;
-      }
-      #sponsor-marquee img {
-        height: 24px;
-      }
-    }
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Rata tengah vertikal */
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0);
+}
 
-    img {
+#sponsor-marquee img {
+  max-height: 48px;
+  height: auto;
+  object-fit: contain;
+}
+ img {
       max-width: 100%;
       height: auto;
       object-fit: contain;
@@ -495,7 +607,7 @@
     <h2 style="margin-bottom:10px">Sponsor</h2>
     <div id="sponsor-marquee" style="overflow:hidden;position:relative;height:60px;">
       <div id="sponsor-row" style="display:flex;gap:32px;position:absolute;white-space:nowrap;will-change:transform;">
-        <img src="asset/1. Indomie.png"Sponsor 1" style="height:48px;">
+        <img src="asset/1. Indomie.png" alt="Sponsor 1" style="height:48px;">
         <img src="asset/2. Aqua.webp" alt="Sponsor 2" style="height:48px;">
         <img src="asset/3. Telkomsel.webp" alt="Sponsor 3" style="height:48px;">
         <img src="asset/4. Bri.png" alt="Sponsor 4" style="height:48px;">
@@ -602,7 +714,7 @@
           { name: "Divisi Humas", koordinator: "Almas Dara Saputri Wiwaha", anggota: ["Irham, Jibril Bagus Sujiwpuput, Agisna Maulida Noer & Vina Siti Aminah"] },
           { name: "Divisi Dokumentasi", koordinator: "Panji Jatmika", anggota: ["Fachri Akbar"] },
           { name: "Divisi Deklog", koordinator: "M. Abdul Azis", anggota: ["Danil Mauluda, Ropi Adiabdilah, Fabin Alfarizi Rizal Riyansah, Azril Ramadani, Bani Ramadhani, Romi Zayyinul Aripin, Sultan, Irfan Naufal Amrulloh, M. Huda Kasya Islami, Arya Maulana & Ari Pratama Putra"] },
-          { name: "TDivisi Koorlap", koordinator: "Muhammad Faiq Ahsan", anggota: ["Fahmi Maulana, Daffa Yusuf Afandy, & Raihan Muzhafar Yusuf"] },
+          { name: "Divisi Koorlap", koordinator: "Muhammad Faiq Ahsan", anggota: ["Fahmi Maulana, Daffa Yusuf Afandy, & Raihan Muzhafar Yusuf"] },
           { name: "Divisi Konsumsi", koordinator: "Agnia Ilma Triana Putri Hidayat", anggota: ["Alya Amiatussadiyah, Riska Maulida Fitri, Windi Meliana, Raifa Putri Ramadhani, Aurel Pricila Ananta & Zahran Saputra Wiwaha"] },
           { name: "Divisi Kebersihan", koordinator: "Rama Pratama Adila", anggota: ["Dinda Aulia, April Amelia Putri & Arfiq"] }
         ]

@@ -33,12 +33,32 @@
     /* ===== Header / Nav ===== */
     header{
       position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
-      background: 
-      (to bottom, rgba(8,12,24,.8), rgba(8,12,24,.35));
+      background: linear-gradient(to bottom, rgba(8,12,24,.8), rgba(8,12,24,.35));
       border-bottom: 1px solid rgba(255,255,255,.06);
+      min-height: 64px;
+      padding-top: 18px;
+      padding-bottom: 18px;
     }
     .nav{
-      display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+    }
+    .nav-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      /* Hapus background dan box-shadow agar transparan */
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
     .brand{ display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.4px }
     .nav a.btn{ padding:10px 14px; border-radius:12px; background:linear-gradient(90deg, rgba(34,211,238,.08), rgba(124,58,237,.08)); border:1px solid rgba(255,255,255,.08); transition:.2s ease; font-weight:600 }
@@ -286,6 +306,7 @@
     }
     .footer-icon {
       width: 22px; height: 22px;
+      object-fit: contain;
       filter: drop-shadow(0 0 2px var(--accent));
     }
     .footer-note {
@@ -333,22 +354,97 @@
       gap: 18px;
       margin-bottom: 24px;
     }
+
+    /* Responsive font size untuk body dan judul */
+    body {
+      font-size: 1rem;
+    }
+    @media (max-width: 700px) {
+      body {
+        font-size: 0.97rem;
+      }
+      .title {
+        font-size: 1.3rem;
+      }
+      .section h2 {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Responsive padding dan grid */
+    @media (max-width: 700px) {
+      .container {
+        padding: 8px;
+      }
+      .section {
+        padding: 24px 8px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .divisi-grid, .pj-grid, .pelaksana-wrap {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        overflow-x: auto;
+      }
+    }
+
+    /* Responsive tombol dan footer */
+    @media (max-width: 500px) {
+      .cta {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-wrap {
+        padding: 18px 4px 12px 4px;
+        gap: 8px;
+      }
+      .footer-title {
+        font-size: 1rem;
+      }
+      .btn-primary, .btn-ghost, .footer-btn.soft {
+        padding: 10px 8px;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Sponsor marquee responsif */
+    #sponsor-marquee {
+      height: 44px;
+    }
+    #sponsor-marquee img {
+      height: 36px;
+    }
+    @media (max-width: 500px) {
+      #sponsor-marquee {
+        height: 32px;
+      }
+      #sponsor-marquee img {
+        height: 24px;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
   </style>
 </head>
 <body>
   <!-- Header -->
   <header>
-    <img src="asset/Katar.png" alt="Logo 1" style="position:absolute;top:10px;left:18px;width:40px;height:40px;z-index:99;">
-    <nav class="nav container">
-      <div class="brand"><div class="logo" aria-hidden="true"></div> Malam Puncak & Jalan Sehat</div>
-      <div style="display:flex; gap:8px; align-items:center">
-        <a class="btn" href="#timeline">Timeline</a>
-        <a class="btn" href="#rundown">Rundown</a>
-        <a class="btn" href="#galaxy">Panitia</a>
-      </div>
-    </nav>
-    <img src="asset/LOGO KARANGTARUNA.png" alt="Logo 2" style="position:absolute;top:10px;right:18px;width:40px;height:40px;z-index:99;">
-  </header>
+  <nav class="nav container">
+    <img src="asset/Katar.png" alt="Logo Katar Kiri" class="nav-logo" />
+    <div class="nav-menu">
+      <a class="btn" href="#timeline">Timeline</a>
+      <a class="btn" href="#rundown">Rundown</a>
+      <a class="btn" href="#galaxy">Panitia</a>
+    </div>
+    <img src="asset/LOGO KARANGTARUNA.png" alt="Logo Katar Kanan" class="nav-logo" />
+  </nav>
+</header>
 
   <!-- Hero -->
   <section class="hero">
